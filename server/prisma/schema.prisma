@@ -7,11 +7,45 @@ datasource db {
   provider = "mysql"
 }
 
+enum Role{
+  Owner
+  Editor
+  Viewer
+
+}
 model User {
-  id        Int      @id @default(autoincrement())
+  id        String      @id @default(uuid())
   name      String
   email     String   @unique
   password  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+  documents Document[]
+  accesses  DocumentAccess[]
+
+}
+
+model Document {
+  id        String   @id @default(uuid())
+  title     String
+  content   String   @db.MediumText
+  ownerId   String
+  owner     User     @relation(fields: [ownerId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+    accesses  DocumentAccess[]
+
+}
+
+model DocumentAccess {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id],onDelete: Cascade)
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id],onDelete: Cascade)
+  role       Role     @default(Viewer)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, documentId])
 }
