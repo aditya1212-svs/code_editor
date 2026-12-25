@@ -3,7 +3,7 @@ import {registerUserService, loginUserService} from "../services/user.service.js
 
 
 
-const registerController = async(req, res) =>{
+const registerController = async(req, res,next) =>{
     try{
         const user = await registerUserService(req.body);
         return res.status(201).json({
@@ -13,14 +13,11 @@ const registerController = async(req, res) =>{
         })
 
     }catch(error){
-        return res.status(400).json({
-            success: false,
-            message: error.message
-        })
+        return next(error);
     }
 }
 
-const loginUserController = async(req, res) =>{
+const loginUserController = async(req, res,next) =>{
     try{
         const result = await loginUserService(req.body);
         return res.status(200).json({
@@ -29,11 +26,7 @@ const loginUserController = async(req, res) =>{
             data: result
         })
     }catch(error){
-        return res.status(401).json({
-            success: false,
-            message: "login failed",
-            error: error.message
-        })
+        return next(error);
     }
 }
 
