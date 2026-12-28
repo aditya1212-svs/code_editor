@@ -2,7 +2,7 @@
 import { prisma } from "../config/prisma.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
-import AppError from "../utils/AppError.js";
+import AppError from "../utils/appError.js";
 
 
 const registerUserService = async (userData) => {

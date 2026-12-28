@@ -1,0 +1,14 @@
+[0;1;32m●[0m mysql.service - MySQL Community Server
+     Loaded: loaded (]8;;file://adityaraj-ThinkPad-E15/usr/lib/systemd/system/mysql.service/usr/lib/systemd/system/mysql.service]8;;; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Mon 2026-12-28 17:31:12 IST; 3h 10min ago
+    Process: 991 ExecStartPre=/usr/share/mysql/mysql-systemd-start pre (code=exited, status=0/SUCCESS)
+   Main PID: 1033 (mysqld)
+     Status: "[0;1;36mServer is operational[0m"
+      Tasks: 39 (limit: 16697)
+     Memory: 440.2M (peak: 441.2M)
+        CPU: 1min 16.985s
+     CGroup: /system.slice/mysql.service
+             └─[0;38;5;245m1033 /usr/sbin/mysqld[0m
+
+Dec 28 17:31:11 adityaraj-ThinkPad-E15 systemd[1]: Starting mysql.service - MySQL Community Server...
+Dec 28 17:31:12 adityaraj-ThinkPad-E15 systemd[1]: Started mysql.service - MySQL Community Server.
