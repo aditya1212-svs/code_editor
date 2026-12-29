@@ -1,7 +1,7 @@
 {
   "name": "server",
   "version": "1.0.0",
-  "description": "Rela-time collaborative code editor",
+  "description": "Real-time collaborative code editor",
   "main": "index.js",
   "scripts": {
     "start": "nodemon --exec tsx src/index.js",

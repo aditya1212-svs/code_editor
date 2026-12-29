@@ -2,8 +2,24 @@ import express from "express";
 import { authRouter } from "./routes/auth.routes.js";
 import {errorHandler} from "./middleware/error.middleware.js";
 import { docRouter } from "./routes/document.routes.js";
+import {createServer} from 'node:http';
+import {Server} from "socket.io";
+
+import AppError from "./utils/appError.js";
+
+
+
 
 const app = express();
+
+const server = createServer(app);
+const io = new Server(server,{
+  cors:{
+    origin: "*"
+  }
+});
+
+
 
 app.use(express.json());
 
@@ -14,10 +30,12 @@ app.get("/health", (req, res) => {
   });
 });
 
+
+
 app.use("/api/v1/user", authRouter);
 app.use("/api/v1",docRouter )
 app.use(errorHandler);
 
 
-export { app };
+export { app ,server,io};
 
