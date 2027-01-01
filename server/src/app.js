@@ -4,13 +4,14 @@ import {errorHandler} from "./middleware/error.middleware.js";
 import { docRouter } from "./routes/document.routes.js";
 import {createServer} from 'node:http';
 import {Server} from "socket.io";
-
+import cors from "cors";
 import AppError from "./utils/appError.js";
 
 
 
 
 const app = express();
+app.use(cors());
 
 const server = createServer(app);
 const io = new Server(server,{
