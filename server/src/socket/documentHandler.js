@@ -1,7 +1,7 @@
 
 
 import { updateDocumentByIdService, getUserRoleService  } from "../services/document.service.js";
-
+import { sendDocumentState } from "./yjsHandler.js";
 
 const saveTimers = new Map();
 const saveQueues = new Map();
@@ -75,6 +75,8 @@ const joinDocumentHandler = async(socket, userId, documentId, callback) =>{
        
    
         await socket.join(documentId);
+
+        sendDocumentState(documentId,userId, socket);
        return respond({
             success: true,
             message: "Joined document successfully",

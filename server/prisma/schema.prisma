@@ -32,6 +32,7 @@ model Document {
   ownerId   String
   owner     User     @relation(fields: [ownerId], references: [id])
   createdAt DateTime @default(now())
+  state Bytes? @db.LongBlob
   updatedAt DateTime @updatedAt
     accesses  DocumentAccess[]
     
